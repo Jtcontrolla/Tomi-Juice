@@ -91,7 +91,6 @@ p { line-height: 1.55; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 0 var(--gutter); color: #fff; transition: transform .5s cubic-bezier(.2,.8,.2,1);
 }
-.nav.is-hidden { transform: translateY(calc(-100% - var(--nav-top) - 8px)); }
 .nav__logo img { width: 104px; height: auto; filter: drop-shadow(0 6px 16px rgba(0,0,0,.25)); }
 .nav__links { display: flex; gap: 4px; padding: 6px; border-radius: 999px; }
 .nav__links a {

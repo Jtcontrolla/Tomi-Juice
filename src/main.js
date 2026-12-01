@@ -290,15 +290,12 @@ function sectionMotion() {
 function navMotion() {
   const nav = $('[data-nav]');
   const links = $$('.nav__links a');
-  let lastY = 0;
+  // The nav stays fixed and visible on every section; past the hero it only
+  // gains a solid backing so the links stay readable over light sections.
   ScrollTrigger.create({
     start: 0, end: 'max',
     onUpdate: (self) => {
-      const y = self.scroll();
-      const pastHero = st && y > st.end - 10;
-      nav.classList.toggle('is-solid', pastHero);
-      nav.classList.toggle('is-hidden', pastHero && y > lastY && y - lastY > 2);
-      lastY = y;
+      nav.classList.toggle('is-solid', st && self.scroll() > st.end - 10);
     },
   });
   const sections = ['#top', '#flavours', '#story', '#gallery', '#order'];
