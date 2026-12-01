@@ -290,12 +290,12 @@ function sectionMotion() {
 function navMotion() {
   const nav = $('[data-nav]');
   const links = $$('.nav__links a');
-  // The nav stays fixed and visible on every section; past the hero it only
-  // gains a solid backing so the links stay readable over light sections.
+  // The nav belongs to the hero only: once the pinned hero has played out it
+  // slides away, and it comes back as soon as you scroll back into the hero.
   ScrollTrigger.create({
     start: 0, end: 'max',
     onUpdate: (self) => {
-      nav.classList.toggle('is-solid', st && self.scroll() > st.end - 10);
+      nav.classList.toggle('is-away', !!st && self.scroll() > st.end - 10);
     },
   });
   const sections = ['#top', '#flavours', '#story', '#gallery', '#order'];

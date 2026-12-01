@@ -89,7 +89,7 @@ p { line-height: 1.55; }
 .nav {
   position: fixed; inset: var(--nav-top) 0 auto; z-index: 50; height: var(--nav-h);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 0 var(--gutter); color: #fff; transition: transform .5s cubic-bezier(.2,.8,.2,1);
+  padding: 0 var(--gutter); color: #fff; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .35s;
 }
 .nav__logo img { width: 104px; height: auto; filter: drop-shadow(0 6px 16px rgba(0,0,0,.25)); }
 .nav__links { display: flex; gap: 4px; padding: 6px; border-radius: 999px; }
@@ -100,7 +100,7 @@ p { line-height: 1.55; }
 .nav__links a:hover { opacity: 1; background: rgba(255,255,255,.12); }
 .nav__links a.is-active { background: #fff; color: var(--blue-ink); opacity: 1; }
 .nav__cta { height: 46px; }
-.nav.is-solid .nav__links { background: rgba(6, 31, 107, .55); }
+.nav.is-away { transform: translateY(calc(-100% - var(--nav-top) - 8px)); opacity: 0; pointer-events: none; }
 
 /* ───────── HERO ───────── */
 .hero {
